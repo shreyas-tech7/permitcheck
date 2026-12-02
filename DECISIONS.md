@@ -1,5 +1,19 @@
 # Decisions
 
+Newest entry on top, right after the --- line. New entries use the D-00X format. The one line entries below the new ones are the original build log, kept as written.
+
+---
+
+## D-001: December 2026 cleanup
+- Date: 2026-12-02
+- Status: Accepted
+- Decision: December 2026 cleanup: standard files, CI checks, fixes listed in PR. Added AGENTS.md, RUNBOOK.md, SCOPE.md, evals/cases.jsonl and .gitattributes, a hygiene CI job (required files, no tracked env files, gitleaks), and a clean error when LLM replay or record mode stops.
+- Why: Every repo now has the same agent rules, the same safety checks in CI and a runbook. `permitcheck check --extractor llm-replay` with no saved answer ended in a traceback.
+- Options we skipped: Moving the existing one line entries into the new format (it would rewrite history for no gain). Falling back to the rule extractor when a recording is missing (it would hide which extractor made the result).
+- Undo cost: low. Revert the merge commit.
+
+## Original build log
+
 One line per choice: what was weighed and why.
 
 - 2026-11-20 Name: `permitcheck`. PyPI `permitcheck` 404 and npm `permitcheck` 404 on 2026-11-20. `plancheck` is taken on npm (200). Kept the repo name.

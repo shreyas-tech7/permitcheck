@@ -97,6 +97,28 @@ permitcheck readme --check              # confirm the README tables match result
 
 To try the LLM extractor live, put a free Groq key in `.env` as `GROQ_API_KEY` and run `permitcheck eval --extractor llm-record --split heldout`. Record mode sends only synthetic text and saves each response under `fixtures/llm/`, so later runs replay it offline.
 
+### Environment variables
+
+Only LLM record mode reads a key. The one name is in `.env.example`: `GROQ_API_KEY`. Keep it in a git ignored `.env` file. Never commit it. The manual record workflow reads it from a repo secret of the same name.
+
+### Deploy
+
+There is nothing to deploy. permitcheck is a local command line tool. Day to day steps are in [RUNBOOK.md](RUNBOOK.md).
+
+### Folder map
+
+| Folder | What is in it |
+| --- | --- |
+| `src/permitcheck/` | The package. Code file, generator, extractors, checker, reports, audit log, eval |
+| `data/` | Synthetic applications, answer keys and the split |
+| `results/` | Eval results. This README reads its numbers from here |
+| `examples/` | Worked outputs for one deck and one addition |
+| `scripts/` | Feature checks, link checker, site and preview builders |
+| `evals/` | Behaviour cases for the LLM extractor and the checker |
+| `docs/` | Walkthrough, interview notes, release check and the build prompt |
+
+Agent rules are in [AGENTS.md](AGENTS.md). What the LLM extractor may do is in [SCOPE.md](SCOPE.md).
+
 ## Limits
 
 - The data is synthetic. It shows that the code handles the cases the generator makes. It cannot show how real applications read, how real applicants word things, or how often real plans break each rule.
