@@ -14,6 +14,7 @@ from .disclaimer import DISCLAIMER
 from .evaluate import DATA, ROOT, evaluate
 from .extract import RuleExtractor
 from .generator import generate
+from .llm import RecordBlocked, ReplayMissing
 from .report import checklist_md, letter_md, queue_items
 
 RUN_KEYS = ("run",)
@@ -149,7 +150,12 @@ def main(argv=None) -> int:
     r.add_argument("--check", action="store_true")
     r.set_defaults(fn=cmd_readme)
     a = p.parse_args(argv)
-    return a.fn(a)
+    try:
+        return a.fn(a)
+    except (ReplayMissing, RecordBlocked) as err:
+        # No saved model answer, or record mode was refused. Say so in one line instead of a traceback.
+        print(f"error: {err}")
+        return 2
 
 
 if __name__ == "__main__":

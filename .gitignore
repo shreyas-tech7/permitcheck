@@ -10,3 +10,9 @@ graphify-out/
 dist/
 /out/
 .env
+.env.*
+!.env.example
+*.pem
+*.key
+settings.local.json
+node_modules/

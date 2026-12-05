@@ -64,7 +64,7 @@ This is where decisions happen. `check_rule` runs one rule. `_get` fetches a fie
 
 ### `cli.py`
 
-`main` is the `permitcheck` command. It prints the disclaimer, then runs one of four steps: `generate`, `check`, `eval` or `readme`.
+`main` is the `permitcheck` command. It prints the disclaimer, then runs one of four steps: `generate`, `check`, `eval` or `readme`. A missing LLM recording or a refused record call ends with one error line and exit code 2.
 
 ## Data and outputs
 
@@ -93,6 +93,7 @@ This is where decisions happen. `check_rule` runs one rule. `_get` fetches a fie
 - `test_disclaimers.py`: the README, every command and every output carry the disclaimer.
 - `test_readme_sync.py`: the README tables match the results, and the prose holds no typed numbers.
 - `test_repo_quality.py`: the repo files, the writing rules, the links and the release files.
+- `test_evals.py`: every case in `evals/cases.jsonl` names a test that exists.
 
 ## Scripts: `scripts/`
 
@@ -112,4 +113,8 @@ This is where decisions happen. `check_rule` runs one rule. `_get` fetches a fie
 - `PROGRESS.md`, `HANDOVER.md`: where the build stands and how to resume it.
 - `DECISIONS.md`: each choice and its reason.
 - `BLOCKERS.md`: what could not be done and what was done instead.
-- `.github/workflows/ci.yml`: the fast CI job. `record.yml` runs the live model by hand only.
+- `.github/workflows/ci.yml`: the fast CI job and a hygiene job (required files, no tracked env files, gitleaks). `record.yml` runs the live model by hand only.
+- `AGENTS.md`: the shared agent rules and this repo's commands. `CLAUDE.md` loads it.
+- `RUNBOOK.md`: how to start, stop, roll back and check the tool, and how to rotate the key.
+- `SCOPE.md`: what the LLM extractor may do. `evals/cases.jsonl`: behaviour cases, each tied to a test.
+- `.gitattributes`: LF line endings for text and binary for images.

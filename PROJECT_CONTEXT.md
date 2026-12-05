@@ -6,7 +6,7 @@
 
 ## Status
 
-See `PROGRESS.md` and `feature_list.json`.
+Finished portfolio piece, in maintenance. See `PROGRESS.md` and `feature_list.json`.
 
 ## Stack
 
@@ -38,6 +38,8 @@ Python 3.11+, standard library only. pytest and ruff for dev.
 - `results/`: eval outputs. The README tables come from here.
 - `examples/`: example outputs for one deck and one addition.
 - `docs/`: plan, walkthrough, interview Q&A, human steps, demo page.
+- `AGENTS.md`: shared agent rules and commands. `RUNBOOK.md`: start, stop, roll back, health, key rotation, errors.
+- `SCOPE.md` and `evals/cases.jsonl`: what the LLM extractor may do, with the tests that prove it.
 
 ## Rules
 
@@ -46,6 +48,12 @@ Python 3.11+, standard library only. pytest and ruff for dev.
 - Never type numbers into the README.
 - Every output carries the disclaimer.
 - Copy no text from a real building code.
+
+## Next work
+
+1. Record the LLM extractor on the held out split with a free key and add its rows.
+2. Show the outputs to a real permit reviewer and note what they would change.
+3. Add more label styles to the rule extractor to lower the needs_human rate.
 
 ## Skills that fit
 

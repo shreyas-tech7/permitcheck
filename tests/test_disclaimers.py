@@ -65,3 +65,12 @@ def test_missing_application_gives_a_clear_error(tmp_path, capsys):
     assert main(["check", str(tmp_path / "nope.txt")]) == 2
     out = capsys.readouterr().out
     assert out.splitlines()[0] == DISCLAIMER and "no application file" in out
+
+
+def test_llm_replay_without_a_recording_gives_a_clear_error(tmp_path, capsys):
+    """Broken case: replay mode with no saved answer used to end in a traceback. This tiny text has no recording."""
+    app = tmp_path / "app.txt"
+    app.write_text("Project type: deck\n")
+    assert main(["check", str(app), "--extractor", "llm-replay", "--out", str(tmp_path / "out")]) == 2
+    out = capsys.readouterr().out
+    assert out.splitlines()[0] == DISCLAIMER and "error: no recorded response" in out
